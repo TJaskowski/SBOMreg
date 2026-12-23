@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>Rejestr komponentów oprogramowania (SBOM) i podatności</h1>
+    <p>Aplikacja pomaga sprawdzić, z jakich bibliotek składa się projekt i czy mają one znane podatności (CVE).</p>
+</section>
+
+<section class="cards">
+    <div class="card">
+        <h2>1. Wgraj plik</h2>
+        <p>Dodaj plik <code>requirements.txt</code> (Python) lub <code>package-lock.json</code> (Node.js).</p>
+    </div>
+    <div class="card">
+        <h2>2. Wygeneruj SBOM</h2>
+        <p>Pobierz listę komponentów w standardzie CycloneDX JSON.</p>
+    </div>
+    <div class="card">
+        <h2>3. Sprawdź podatności</h2>
+        <p>Porównaj wersje bibliotek z bazą OSV.dev i zapisz wyniki.</p>
+    </div>
+    <div class="card">
+        <h2>4. Przygotuj raport</h2>
+        <p>Oznacz status każdej podatności i wygeneruj raport PDF.</p>
+    </div>
+</section>
+
+<p class="note">Funkcje będą dodawane w kolejnych etapach.</p>
+{% endblock %}
