@@ -85,6 +85,126 @@ code {
     border: 1px solid #4c7cd9;
 }
 
+.panel {
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: #1e3a5f;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 520px;
+}
+
+.form label {
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.form input,
+.form textarea {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid #bcccdc;
+    border-radius: 6px;
+}
+
+.form .button {
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+.button {
+    display: inline-block;
+    font: inherit;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #1e3a5f;
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #2c5282;
+}
+
+.button-danger {
+    background: #c53030;
+}
+
+.button-danger:hover {
+    background: #9b2c2c;
+}
+
+.button-secondary {
+    background: #e4e7eb;
+    color: #1f2933;
+}
+
+.button-secondary:hover {
+    background: #cbd2d9;
+}
+
+.inline-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #e4e7eb;
+}
+
+.table th {
+    background: #f0f4f8;
+    font-weight: 600;
+}
+
+.table-info {
+    width: auto;
+}
+
+.table-info th {
+    background: none;
+    padding-right: 32px;
+}
+
+.link-danger {
+    color: #c53030;
+}
+
+.description {
+    white-space: pre-line;
+    color: #52606d;
+}
+
+@media (max-width: 640px) {
+    .table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
 .footer {
     text-align: center;
     color: #7b8794;
