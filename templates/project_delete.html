@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Usuwanie projektu – Rejestr SBOM{% endblock %}
+{% block content %}
+<h1>Usuwanie projektu</h1>
+<div class="panel">
+    <p>Czy na pewno usunąć projekt <strong>{{ project.name }}</strong>?</p>
+    <p>Razem z nim zostaną usunięte wszystkie jego komponenty ({{ project.component_count }}) i podatności ({{ project.vulnerability_count }}). Tej operacji nie można cofnąć.</p>
+    <form method="post" action="{{ url_for('projects.delete_project', project_id=project.id) }}" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="button button-danger">Tak, usuń projekt</button>
+        <a class="button button-secondary" href="{{ url_for('projects.detail', project_id=project.id) }}">Anuluj</a>
+    </form>
+</div>
+{% endblock %}

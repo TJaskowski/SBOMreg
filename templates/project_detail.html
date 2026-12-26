@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} – Rejestr SBOM{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('projects.index') }}">← Wróć do listy projektów</a></p>
+<h1>{{ project.name }}</h1>
+{% if project.description %}
+<p class="description">{{ project.description }}</p>
+{% endif %}
+
+<section class="panel">
+    <table class="table table-info">
+        <tr><th>Utworzono</th><td>{{ project.created_display }}</td></tr>
+        <tr><th>Komponenty</th><td>{{ project.component_count }}</td></tr>
+        <tr><th>Podatności</th><td>{{ project.vulnerability_count }}</td></tr>
+        <tr><th>Ostatnie sprawdzenie</th><td>{{ project.last_checked_display }}</td></tr>
+    </table>
+</section>
+
+<section class="panel">
+    <h2>Komponenty</h2>
+    <p class="note">Wgrywanie plików z zależnościami zostanie dodane w kolejnym etapie.</p>
+</section>
+
+<p><a class="link-danger" href="{{ url_for('projects.confirm_delete', project_id=project.id) }}">Usuń projekt</a></p>
+{% endblock %}

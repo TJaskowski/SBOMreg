@@ -4,11 +4,12 @@ Prosta aplikacja webowa w Pythonie, która tworzy wykaz komponentów oprogramowa
 
 ## Funkcje
 
-Stan obecny (etap 1): szkielet aplikacji i strona startowa.
+Gotowe:
+
+- rejestr projektów zapisany w bazie SQLite: dodawanie, lista i usuwanie projektów.
 
 Planowane funkcje:
 
-- rejestr projektów zapisany w bazie SQLite,
 - wczytywanie plików `requirements.txt` oraz `package-lock.json` (wersje 2 i 3),
 - generowanie SBOM w formacie CycloneDX JSON z identyfikatorami purl,
 - sprawdzanie podatności w bazie OSV.dev,
@@ -35,6 +36,8 @@ Nie trzeba niczego konfigurować. Skrypt startowy sam tworzy środowisko wirtual
 
 Aby zatrzymać aplikację, naciśnij `Ctrl+C` w oknie terminala.
 
+Dane zapisują się w pliku `instance/sbomreg.db`, który powstaje przy pierwszym uruchomieniu. Aby zacząć od zera, zamknij aplikację i usuń ten plik.
+
 ## Ustawienia opcjonalne
 
 Ustawienia podaje się w zmiennych środowiskowych lub w pliku `.env`. Wzór znajduje się w pliku `.env.example`.
@@ -44,12 +47,14 @@ Ustawienia podaje się w zmiennych środowiskowych lub w pliku `.env`. Wzór zna
 | `SBOM_PORT` | port aplikacji | `5000` |
 | `SBOM_SECRET_KEY` | klucz sesji i ochrony CSRF | losowany przy starcie |
 | `SBOM_NO_BROWSER` | `1` wyłącza otwieranie przeglądarki | brak |
+| `SBOM_DATABASE` | ścieżka do pliku bazy danych | `instance/sbomreg.db` |
 
 ## Bezpieczeństwo
 
 - Serwer nasłuchuje tylko na adresie `127.0.0.1`, więc jest dostępny wyłącznie z tego komputera.
 - Tryb debug jest wyłączony.
 - Formularze są chronione przed atakami CSRF.
+- Zapytania SQL używają parametrów, co chroni przed atakami SQL injection.
 - W kodzie nie ma haseł ani kluczy.
 
 ## Autor
