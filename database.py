@@ -5,7 +5,7 @@ from pathlib import Path
 
 from flask import current_app
 
-from models import Project
+from models import Component, Project
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS projects (
@@ -104,6 +104,27 @@ class Database:
     def delete_project(self, project_id):
         _, deleted = self._execute("DELETE FROM projects WHERE id = ?", (project_id,))
         return deleted > 0
+
+    def replace_components(self, project_id, ecosystem, dependencies):
+        rows = [(project_id, item.name, item.version, item.ecosystem, int(item.checkable)) for item in dependencies]
+        with closing(self.connect()) as connection, connection:
+            connection.execute(
+                "DELETE FROM components WHERE project_id = ? AND ecosystem = ?",
+                (project_id, ecosystem),
+            )
+            connection.executemany(
+                "INSERT INTO components (project_id, name, version, ecosystem, checkable) VALUES (?, ?, ?, ?, ?)",
+                rows,
+            )
+            connection.execute("UPDATE projects SET last_checked_at = NULL WHERE id = ?", (project_id,))
+
+    def list_components(self, project_id):
+        rows = self._fetch_all(
+            "SELECT id, project_id, name, version, ecosystem, purl, checkable FROM components "
+            "WHERE project_id = ? ORDER BY ecosystem, name COLLATE NOCASE, version",
+            (project_id,),
+        )
+        return [Component(**dict(row)) for row in rows]
 
 
 def get_database():

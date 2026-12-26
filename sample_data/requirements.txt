@@ -1,0 +1,11 @@
+# Przykładowe zależności fikcyjnego projektu "Sklep Demo"
+Flask==2.0.1
+requests==2.19.0
+Jinja2==2.10
+urllib3==1.24.1  # starsza wersja
+PyYAML==5.3.1 ; python_version >= "3.8"
+requests-oauthlib[signedtoken]==1.3.0
+
+Django>=3.2
+numpy
+-r requirements-dev.txt

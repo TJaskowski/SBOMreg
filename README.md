@@ -6,11 +6,11 @@ Prosta aplikacja webowa w Pythonie, która tworzy wykaz komponentów oprogramowa
 
 Gotowe:
 
-- rejestr projektów zapisany w bazie SQLite: dodawanie, lista i usuwanie projektów.
+- rejestr projektów zapisany w bazie SQLite: dodawanie, lista i usuwanie projektów,
+- wczytywanie plików `requirements.txt` oraz `package-lock.json` (wersje 2 i 3) z oznaczeniem komponentów bez dokładnej wersji.
 
 Planowane funkcje:
 
-- wczytywanie plików `requirements.txt` oraz `package-lock.json` (wersje 2 i 3),
 - generowanie SBOM w formacie CycloneDX JSON z identyfikatorami purl,
 - sprawdzanie podatności w bazie OSV.dev,
 - statusy i notatki dla podatności,
@@ -37,6 +37,15 @@ Nie trzeba niczego konfigurować. Skrypt startowy sam tworzy środowisko wirtual
 Aby zatrzymać aplikację, naciśnij `Ctrl+C` w oknie terminala.
 
 Dane zapisują się w pliku `instance/sbomreg.db`, który powstaje przy pierwszym uruchomieniu. Aby zacząć od zera, zamknij aplikację i usuń ten plik.
+
+## Obsługiwane pliki
+
+| Plik | Ekosystem | Komponent można sprawdzić, gdy |
+|---|---|---|
+| `requirements.txt` | PyPI (Python) | wersja jest podana dokładnie, np. `flask==3.1.3` |
+| `package-lock.json` w wersji 2 lub 3 | npm (Node.js) | wersja ma postać `1.2.3`, a nie np. odnośnika git |
+
+Komponenty z zakresem wersji (np. `django>=3.2`) lub bez wersji są oznaczane jako niemożliwe do sprawdzenia. Opcje typu `-r` lub `-e` są pomijane z ostrzeżeniem. Przykładowe pliki znajdują się w folderze `sample_data/`.
 
 ## Ustawienia opcjonalne
 

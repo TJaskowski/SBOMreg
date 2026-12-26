@@ -41,6 +41,17 @@ class Component:
     purl: str
     checkable: bool
 
+    def __post_init__(self):
+        self.checkable = bool(self.checkable)
+
+    @property
+    def version_display(self):
+        return self.version or "brak"
+
+    @property
+    def status_label(self):
+        return "Do sprawdzenia" if self.checkable else "Niemożliwe do sprawdzenia – brak dokładnej wersji"
+
 
 @dataclass
 class Vulnerability:

@@ -17,8 +17,44 @@
 </section>
 
 <section class="panel">
+    <h2>Wgraj plik z zależnościami</h2>
+    <form method="post" action="{{ url_for('projects.upload_dependencies', project_id=project.id) }}" enctype="multipart/form-data" class="form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="dependency_file">Plik requirements.txt (Python) lub package-lock.json w wersji 2 lub 3 (Node.js), najwyżej {{ config.MAX_UPLOAD_MB }} MB</label>
+        <input type="file" id="dependency_file" name="dependency_file" accept=".txt,.json" required>
+        <button type="submit" class="button">Wgraj plik</button>
+    </form>
+    <p class="note">Ponowne wgranie pliku tego samego typu zastępuje poprzednią listę komponentów z tego ekosystemu razem z ich podatnościami.</p>
+</section>
+
+<section class="panel">
     <h2>Komponenty</h2>
-    <p class="note">Wgrywanie plików z zależnościami zostanie dodane w kolejnym etapie.</p>
+    {% if components %}
+    {% set checkable_count = components | selectattr("checkable") | list | length %}
+    <p>Razem: <strong>{{ components | length }}</strong>. Do sprawdzenia: <strong>{{ checkable_count }}</strong>. Bez dokładnej wersji: <strong>{{ components | length - checkable_count }}</strong>.</p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nazwa</th>
+                <th>Wersja</th>
+                <th>Ekosystem</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for component in components %}
+            <tr{% if not component.checkable %} class="row-muted"{% endif %}>
+                <td>{{ component.name }}</td>
+                <td><code>{{ component.version_display }}</code></td>
+                <td>{{ component.ecosystem }}</td>
+                <td>{{ component.status_label }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="note">Ten projekt nie ma jeszcze komponentów. Wgraj plik z zależnościami powyżej.</p>
+    {% endif %}
 </section>
 
 <p><a class="link-danger" href="{{ url_for('projects.confirm_delete', project_id=project.id) }}">Usuń projekt</a></p>

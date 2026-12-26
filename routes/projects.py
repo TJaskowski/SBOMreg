@@ -1,8 +1,10 @@
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 
 from database import get_database
+from parsers import ParseError, parse_uploaded_file
 
 projects_bp = Blueprint("projects", __name__)
+MAX_SHOWN_WARNINGS = 5
 
 
 class ProjectForm:
@@ -60,7 +62,37 @@ def add_project():
 @projects_bp.route("/projekty/<int:project_id>")
 def detail(project_id):
     project = find_project_or_404(project_id)
-    return render_template("project_detail.html", project=project)
+    components = get_database().list_components(project.id)
+    return render_template("project_detail.html", project=project, components=components)
+
+
+@projects_bp.route("/projekty/<int:project_id>/wgraj", methods=["POST"])
+def upload_dependencies(project_id):
+    project = find_project_or_404(project_id)
+    uploaded = request.files.get("dependency_file")
+    if uploaded is None or not uploaded.filename:
+        flash("Wybierz plik do wgrania.", "error")
+        return redirect(url_for("projects.detail", project_id=project.id))
+    try:
+        result = parse_uploaded_file(uploaded.filename, uploaded.read())
+    except ParseError as error:
+        flash(f"Nie wczytano pliku „{uploaded.filename}”. {error}", "error")
+        return redirect(url_for("projects.detail", project_id=project.id))
+    get_database().replace_components(project.id, result.ecosystem, result.dependencies)
+    flash_upload_summary(uploaded.filename, result)
+    return redirect(url_for("projects.detail", project_id=project.id))
+
+
+def flash_upload_summary(filename, result):
+    message = f"Wczytano plik „{filename}”: {len(result.dependencies)} komponentów ({result.ecosystem})."
+    if result.uncheckable_count:
+        message += f" Bez dokładnej wersji: {result.uncheckable_count}."
+    flash(message, "success")
+    for warning in result.warnings[:MAX_SHOWN_WARNINGS]:
+        flash(warning, "warning")
+    hidden = len(result.warnings) - MAX_SHOWN_WARNINGS
+    if hidden > 0:
+        flash(f"Pozostałe ostrzeżenia: {hidden}.", "warning")
 
 
 @projects_bp.route("/projekty/<int:project_id>/usun", methods=["GET"])

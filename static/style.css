@@ -80,6 +80,16 @@ code {
     border: 1px solid #e12d39;
 }
 
+.flash-warning {
+    background: #fffbea;
+    border: 1px solid #f0b429;
+}
+
+.row-muted td {
+    color: #7b8794;
+    background: #fafbfc;
+}
+
 .flash-info {
     background: #e6f0ff;
     border: 1px solid #4c7cd9;
